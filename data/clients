@@ -1,0 +1,13 @@
+CREATE_CLIENT = {
+    'name' = 'test', 
+    'username' = 'test123',
+    'e-mail' = 'test@test.test',
+    'comment' = 'new client'
+} 
+
+UPDATE_CLIENT = {
+    'name' = 'test', 
+    'username' = 'test123',
+    'e-mail' = 'test@test.test',
+    'comment' = 'update'
+} 
