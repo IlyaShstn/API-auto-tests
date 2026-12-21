@@ -1,0 +1,827 @@
+{
+  "info": {
+    "_postman_id": "1c0746dc-c52e-4b2a-a99c-6b01952e8ccf",
+    "name": "HH",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52266356",
+    "_collection_link": "https://go.postman.co/collection/52266356-1c0746dc-c52e-4b2a-a99c-6b01952e8ccf?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Dictionaries",
+      "item": [
+        {
+          "name": "TC-DICT-01",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/dictionaries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dictionaries"
+              ]
+            },
+            "description": "# Получение базовых справочников\n\n**Тип:** Smoke, Contract\n\n**Ожидаемый результат:** 200; application/json; ключи currency, experience, schedule, employment; уникальные непустые id и name"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-DICT-02",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/areas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "areas"
+              ]
+            },
+            "description": "# Получение дерева регионов\n\n**Тип:** Smoke, Contract\n\n**Ожидаемый результат:** 200; непустой массив (id, name, parent_id, areas); у корней parent_id == null; рекурсивный обход без ошибок"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-DICT-03",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/industries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "industries"
+              ]
+            },
+            "description": "# Получение дерева отраслей\n\n**Тип:** Smoke, Contract\n\n**Ожидаемый результат:** 200; непустой массив (id, name, industries); у подотраслей заполнены id и name"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-DICT-04",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/professional_roles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "professional_roles"
+              ]
+            },
+            "description": "# Получение профессиональных ролей\n\n**Тип:** Smoke, Contract\n\n**Ожидаемый результат:** 200; непустой массив categories; у каждой категории id, name, roles (id, name)"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-DICT-05",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/languages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "languages"
+              ]
+            },
+            "description": "# Получение справочника языков\n\n**Тип:** Smoke, Contract\n\n**Ожидаемый результат:** 200; непустой массив с id и name без null в обязательных полях"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-DICT-06",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/metro/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "metro",
+                "1"
+              ]
+            },
+            "description": "# Получение схемы метро Москвы\n\n**Тип:** Smoke, Contract\n\n**Ожидаемый результат:** 200; id == \"1\", непустой name; массив lines, внутри stations"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Suggests",
+      "item": [
+        {
+          "name": "TC-SUG-01",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suggests/skill_set?text=Python",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suggests",
+                "skill_set"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "Python"
+                }
+              ]
+            },
+            "description": "# Подсказки навыков по латинице\n\n**Тип:** Functional, Contract\n\n**Ожидаемый результат:** 200; items\\[\\] с id и text; среди подсказок есть Python"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SUG-02",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "body": {
+              "mode": "file",
+              "file": {}
+            },
+            "url": {
+              "raw": "{{baseUrl}}/suggests/skill_set?text=QA",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suggests",
+                "skill_set"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "QA"
+                }
+              ]
+            },
+            "description": "# Подсказки по короткому префиксу\n\n**Тип:** Functional, Boundary\n\n**Ожидаемый результат:** 200; валидная структура items\\[\\] без падений на коротком запросе"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SUG-03",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suggests/positions?text=Тестировщик",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suggests",
+                "positions"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "Тестировщик"
+                }
+              ]
+            },
+            "description": "# Подсказки должностей (кириллица)\n\n**Тип:** Functional, UTF-8\n\n**Ожидаемый результат:** 200; UTF-8 не искажён; в items релевантные позиции"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SUG-04",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suggests/areas?text=Моск",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suggests",
+                "areas"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "Моск"
+                }
+              ]
+            },
+            "description": "# Подсказки регионов и связность\n\n**Тип:** Functional, Consistency\n\n**Ожидаемый результат:** 200; в items есть Москва; её id совпадает с записью в GET /areas"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SUG-05",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suggests/companies?text=Яндекс",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suggests",
+                "companies"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "Яндекс"
+                }
+              ]
+            },
+            "description": "# Подсказки компаний\n\n**Тип:** Functional, UTF-8\n\n**Ожидаемый результат:** 200; в items непустые id и text; корректная кириллица"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Negative",
+      "item": [
+        {
+          "name": "TC-NEG-01",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suggests/skill_set?text=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suggests",
+                "skill_set"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "# Пустой префикс в подсказках\n\n**Тип:** Negative, Boundary\n\n**Ожидаемый результат:** 400, проверить errors\\[\\].type и request_id"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-NEG-02",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suggests/skill_set",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suggests",
+                "skill_set"
+              ]
+            },
+            "description": "# Отсутствие обязательного text\n\n**Тип:** Negative\n\n**Ожидаемый результат:** 400, непустой errors\\[\\].type и request_id"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-NEG-03",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/metro/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "metro",
+                "999999"
+              ]
+            },
+            "description": "# Несуществующий город метро\n\n**Тип:** Negative\n\n**Ожидаемый результат:** 404; JSON содержит errors\\[\\].type (not_found) и непустой request_id"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-NEG-04",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/vacancies?per_page=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "vacancies"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "# Ограничение доступа /vacancies\n\n**Тип:** Negative & Errors\n\n**Ожидаемый результат:** 403; errors\\[0\\].type == \"forbidden\"; непустая строка request_id"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-NEG-05",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/employers?text=Яндекс&per_page=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "employers"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "Яндекс"
+                },
+                {
+                  "key": "per_page",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "# Ограничение доступа /employers\n\n**Тип:** Negative & Errors\n\n**Ожидаемый результат:** 403; errors\\[0\\].type == \"forbidden\"; непустая строка request_id"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Security",
+      "item": [
+        {
+          "name": "TC-SEC-01",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suggests/skill_set?text=<script>alert(1)</script>",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suggests",
+                "skill_set"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "<script>alert(1)</script>"
+                }
+              ]
+            },
+            "description": "**XSS-строка в query-параметре**\n\n**Тип:** Security, Negative\n\n**Ожидаемый результат: 200**; ответ валидный JSON, items\\[\\]; нет исполнения/некорректной отдачи разметки"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SEC-02",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suggests/skill_set?text=' OR 1=1--",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suggests",
+                "skill_set"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "' OR 1=1--"
+                }
+              ]
+            },
+            "description": "# SQLi-подобный ввод в text\n\n**Тип:** Security, Negative\n\n**Ожидаемый результат:** 200; application/json; массив items (непустые строковые id и text); без 5xx и ошибок парсинга"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-SEC-03",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/suggests/skill_set?text=<2000+ chars + emoji>",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suggests",
+                "skill_set"
+              ],
+              "query": [
+                {
+                  "key": "text",
+                  "value": "<2000+ chars + emoji>"
+                }
+              ]
+            },
+            "description": "# Сверхдлинная строка, спецсимволы и эмодзи\n\n**Тип:** Security, Boundary\n\n**Ожидаемый результат:** 200; application/json; пустой массив items == \\[\\]; без 5xx и ошибок парсинга"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Methods",
+      "item": [
+        {
+          "name": "TC-MTH-01",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/dictionaries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dictionaries"
+              ]
+            },
+            "description": "# POST на read-only эндпоинт\n\n**Тип:** Negative, Methods\n\n**Ожидаемый результат:** 405; application/json; errors\\[0\\].type == \"method_not_allowed\"; непустой request_id"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-MTH-02",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/metro/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "metro",
+                "1"
+              ]
+            },
+            "description": "# Защита ресурса от мутаций\n\n**Тип:** Negative, Methods\n\n**Ожидаемый результат:** 405; application/json; errors\\[0\\].type == \"method_not_allowed\"; непустой request_id"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-MTH-03",
+          "request": {
+            "method": "HEAD",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/dictionaries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dictionaries"
+              ]
+            },
+            "description": "# HEAD-запрос к справочникам\n\n**Тип:** Headers, Methods\n\n**Ожидаемый результат:** 200; пустое тело ответа; присутствуют заголовки ответа (Content-Type: application/json)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Localization",
+      "item": [
+        {
+          "name": "TC-LOC-01",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/dictionaries?locale=EN",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dictionaries"
+              ],
+              "query": [
+                {
+                  "key": "locale",
+                  "value": "EN"
+                }
+              ]
+            },
+            "description": "# Локализация справочников (EN)\n\n**Тип:** Localization, Contract\n\n**Ожидаемый результат:** 200; названия в словарях возвращаются на английском языке"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-LOC-02",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/dictionaries?locale=RU",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dictionaries"
+              ],
+              "query": [
+                {
+                  "key": "locale",
+                  "value": "RU"
+                }
+              ]
+            },
+            "description": "# Явная локаль по умолчанию (RU)\n\n**Тип:** Localization, Contract\n\n**Ожидаемый реузльтат:** 200; структура совпадает с GET /dictionaries, названия на русском"
+          },
+          "response": []
+        },
+        {
+          "name": "TC-LOC-03",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "HH-Auto-Tests/1.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/dictionaries?locale=INVALID",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dictionaries"
+              ],
+              "query": [
+                {
+                  "key": "locale",
+                  "value": "INVALID"
+                }
+              ]
+            },
+            "description": "# Невалидная локаль\n\n**Тип:** Localization, Negative\n\n**Ожидаемый результат:** 400 с контрактом ошибки (errors\\[\\].type, request_id)"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    }
+  ]
+}
