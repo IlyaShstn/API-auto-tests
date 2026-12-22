@@ -1,56 +1,39 @@
-importimport httpx
+import pytest
 
-from clients.base_client import BaseClient
+from clients.hh_client import HHClient
+from data.test_data import LOCALE_EN, LOCALE_INVALID, LOCALE_RU
+from models.errors import ErrorResponse
 
 
-class HHClient(BaseClient):
-    # Dictionaries
-    def get_dictionaries(self, params: dict | None = None) -> httpx.Response:
-        return self.get("/dictionaries", params=params)
+@pytest.mark.localization
+def test_tc_loc_01_dictionaries_locale_en(hh_client: HHClient) -> None:
+    response = hh_client.get_dictionaries(params={"locale": LOCALE_EN})
 
-    def get_areas(self, params: dict | None = None) -> httpx.Response:
-        return self.get("/areas", params=params)
+    assert response.status_code == 200
+    assert "application/json" in response.headers.get("content-type", "")
 
-    def get_industries(self) -> httpx.Response:
-        return self.get("/industries")
+    data = response.json()
+    assert "experience" in data
+    assert any(item["name"].isascii() for item in data["experience"])
 
-    def get_professional_roles(self) -> httpx.Response:
-        return self.get("/professional_roles")
 
-    def get_languages(self) -> httpx.Response:
-        return self.get("/languages")
+@pytest.mark.localization
+def test_tc_loc_02_dictionaries_locale_ru(hh_client: HHClient) -> None:
+    response = hh_client.get_dictionaries(params={"locale": LOCALE_RU})
 
-    def get_metro(self, city_id: int | str) -> httpx.Response:
-        return self.get(f"/metro/{city_id}")
+    assert response.status_code == 200
+    assert "application/json" in response.headers.get("content-type", "")
 
-    # Suggests
-    def get_skill_suggests(self, text: str | None = None) -> httpx.Response:
-        params = {"text": text} if text is not None else None
-        return self.get("/suggests/skill_set", params=params)
+    data = response.json()
+    assert "experience" in data
+    assert len(data["experience"]) > 0
 
-    def get_position_suggests(self, text: str) -> httpx.Response:
-        return self.get("/suggests/positions", params={"text": text})
 
-    def get_area_suggests(self, text: str) -> httpx.Response:
-        return self.get("/suggests/areas", params={"text": text})
+@pytest.mark.localization
+def test_tc_loc_03_dictionaries_locale_invalid(hh_client: HHClient) -> None:
+    response = hh_client.get_dictionaries(params={"locale": LOCALE_INVALID})
 
-    def get_company_suggests(self, text: str) -> httpx.Response:
-        return self.get("/suggests/companies", params={"text": text})
+    assert response.status_code == 400
+    assert "application/json" in response.headers.get("content-type", "")
 
-    # Negative / Restricted endpoints
-    def get_vacancies(self, params: dict | None = None) -> httpx.Response:
-        return self.get("/vacancies", params=params)
-
-    def get_employers(self, params: dict | None = None) -> httpx.Response:
-        return self.get("/employers", params=params)
-
-    # Methods
-    def post_dictionaries(self) -> httpx.Response:
-        return self.post("/dictionaries")
-
-    def delete_metro(self, city_id: int | str) -> httpx.Response:
-        return self.delete(f"/metro/{city_id}")
-
-    def head_dictionaries(self) -> httpx.Response:
-        return self.head("/dictionaries")
-
+    ErrorResponse.model_validate(response.json())

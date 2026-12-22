@@ -5,7 +5,7 @@ from models.errors import ErrorResponse
 
 
 @pytest.mark.methods
-def test_post_dictionaries_not_allowed(hh_client: HHClient) -> None:
+def test_tc_mth_01_post_dictionaries_not_allowed(hh_client: HHClient) -> None:
     response = hh_client.post_dictionaries()
 
     assert response.status_code == 405
@@ -16,8 +16,8 @@ def test_post_dictionaries_not_allowed(hh_client: HHClient) -> None:
 
 
 @pytest.mark.methods
-def test_delete_dictionaries_not_allowed(hh_client: HHClient) -> None:
-    response = hh_client.delete_dictionaries()
+def test_tc_mth_02_delete_metro_not_allowed(hh_client: HHClient) -> None:
+    response = hh_client.delete_metro(1)
 
     assert response.status_code == 405
     assert "application/json" in response.headers.get("content-type", "")
@@ -27,7 +27,7 @@ def test_delete_dictionaries_not_allowed(hh_client: HHClient) -> None:
 
 
 @pytest.mark.methods
-def test_head_dictionaries(hh_client: HHClient) -> None:
+def test_tc_mth_03_head_dictionaries(hh_client: HHClient) -> None:
     response = hh_client.head_dictionaries()
 
     assert response.status_code == 200
