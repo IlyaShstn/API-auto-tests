@@ -1,9 +1,9 @@
 # HH API Auto Tests
 
-![API Tests](https://github.com/IlyaShstn/HH-auto-tests/actions/workflows/ci.yml/badge.svg)
-[![Allure Report](https://img.shields.io/badge/Allure-Report-yellow)](https://ilyashstn.github.io/HH-auto-tests/)
+![API Tests](https://github.com/IlyaShstn/API-auto-tests/actions/workflows/ci.yml/badge.svg)
+[![Allure Report](https://img.shields.io/badge/Allure-Report-yellow)](https://ilyashstn.github.io/API-auto-tests/)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-blue)
-![pytest](https://img.shields.io/badge/pytest-8.3%2B-green)
+![pytest](https://img.shields.io/badge/pytest-8.3%2B-green) 
 
 Автоматизированные API-тесты для публичного API [`api.hh.ru`](https://api.hh.ru) на базе **Python**, **pytest**, **httpx** и **Pydantic**.
 
@@ -133,5 +133,5 @@ HH-auto-tests/
 
 ## CI/CD и отчётность
 
-* **Актуальный Allure Report:** [https://ilyashstn.github.io/HH-auto-tests/](https://ilyashstn.github.io/HH-auto-tests/)
+* **Актуальный Allure Report:** [https://ilyashstn.github.io/API-auto-tests/](https://ilyashstn.github.io/API-auto-tests/)
 * **Workflow:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
