@@ -1,0 +1,27 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.hh.ru/metro/999999",
+    "headers": {
+      "host": "api.hh.ru",
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "user-agent": "HH-Auto-Tests/1.0",
+      "cookie": "__ddg8_=nXcfgAo2sAFi38LN; __ddg10_=1797950948; __ddg9_=128.85.70.238; __ddg1_=M97y34k5BeVqDD3bnVFh"
+    }
+  },
+  "response": {
+    "status_code": 404,
+    "elapsed_ms": 196.17,
+    "body": {
+      "description": "Not Found",
+      "errors": [
+        {
+          "type": "not_found"
+        }
+      ],
+      "request_id": "1797950948784d8405530912adb21005"
+    }
+  }
+}

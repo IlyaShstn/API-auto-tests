@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.hh.ru/suggests/skill_set?text=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+    "headers": {
+      "host": "api.hh.ru",
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "user-agent": "HH-Auto-Tests/1.0",
+      "cookie": "__ddg8_=nGOhFSm71lASTpvf; __ddg10_=1797950949; __ddg9_=128.85.70.238; __ddg1_=M97y34k5BeVqDD3bnVFh"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "elapsed_ms": 250.91,
+    "body": {
+      "items": []
+    }
+  }
+}

@@ -1,1 +1,0 @@
-curl -X GET 'https://api.hh.ru/dictionaries?locale=EN' -H 'connection: keep-alive' -H 'accept: application/json' -H 'user-agent: HH-Auto-Tests/1.0' -H 'cookie: __ddg8_=75dSJ2tSZAiBMrsh; __ddg10_=1797948358; __ddg9_=51.8.147.175; __ddg1_=1mdPhG1LqHiHKKSylr2d'
