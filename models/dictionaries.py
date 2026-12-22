@@ -41,3 +41,8 @@ class MetroResponse(BaseModel):
     id: str = Field(min_length=1)
     name: str = Field(min_length=1)
     lines: list[MetroLine] = Field(min_length=1)
+
+class CurrencyItem(BaseModel):
+    code: str = Field(min_length=1)
+    abbr: str = Field(min_length=1)
+    name: str = Field(min_length=1)
