@@ -1,27 +1,36 @@
 import pytest
 
 from clients.hh_client import HHClient
-from models.dictionaries import Area, DictionaryItem
+from models.dictionaries import (
+    Area,
+    DictionaryItem,
+    IndustryItem,
+    MetroResponse,
+    ProfessionalRolesResponse,
+)
 
 
 @pytest.mark.dictionaries
-def test_get_dictionaries(hh_client: HHClient) -> None:
+def test_tc_dict_01_get_dictionaries(hh_client: HHClient) -> None:
     response = hh_client.get_dictionaries()
 
     assert response.status_code == 200
     assert "application/json" in response.headers.get("content-type", "")
 
     data = response.json()
-    assert isinstance(data, dict)
-    assert len(data) > 0
-    assert "resume_access_type" in data
-
-    for item in data["resume_access_type"]:
-        DictionaryItem.model_validate(item)
+    for key in ("currency", "experience", "schedule", "employment"):
+        assert key in data
+        items = data[key]
+        assert len(items) > 0
+        ids = set()
+        for item in items:
+            parsed = DictionaryItem.model_validate(item)
+            assert parsed.id not in ids
+            ids.add(parsed.id)
 
 
 @pytest.mark.dictionaries
-def test_get_areas(hh_client: HHClient) -> None:
+def test_tc_dict_02_get_areas(hh_client: HHClient) -> None:
     response = hh_client.get_areas()
 
     assert response.status_code == 200
@@ -34,3 +43,55 @@ def test_get_areas(hh_client: HHClient) -> None:
     for root_area in data:
         area = Area.model_validate(root_area)
         assert area.parent_id is None
+
+
+@pytest.mark.dictionaries
+def test_tc_dict_03_get_industries(hh_client: HHClient) -> None:
+    response = hh_client.get_industries()
+
+    assert response.status_code == 200
+    assert "application/json" in response.headers.get("content-type", "")
+
+    data = response.json()
+    assert isinstance(data, list)
+    assert len(data) > 0
+
+    for item in data:
+        IndustryItem.model_validate(item)
+
+
+@pytest.mark.dictionaries
+def test_tc_dict_04_get_professional_roles(hh_client: HHClient) -> None:
+    response = hh_client.get_professional_roles()
+
+    assert response.status_code == 200
+    assert "application/json" in response.headers.get("content-type", "")
+
+    ProfessionalRolesResponse.model_validate(response.json())
+
+
+@pytest.mark.dictionaries
+def test_tc_dict_05_get_languages(hh_client: HHClient) -> None:
+    response = hh_client.get_languages()
+
+    assert response.status_code == 200
+    assert "application/json" in response.headers.get("content-type", "")
+
+    data = response.json()
+    assert isinstance(data, list)
+    assert len(data) > 0
+
+    for item in data:
+        DictionaryItem.model_validate(item)
+
+
+@pytest.mark.dictionaries
+def test_tc_dict_06_get_metro_moscow(hh_client: HHClient) -> None:
+    response = hh_client.get_metro(1)
+
+    assert response.status_code == 200
+    assert "application/json" in response.headers.get("content-type", "")
+
+    metro = MetroResponse.model_validate(response.json())
+    assert metro.id == "1"
+    assert len(metro.lines) > 0

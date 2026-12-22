@@ -1,18 +1,10 @@
-# Позитивные запросы для подсказок
-VALID_SKILL_QUERIES = ["Python", "SQL", "JavaScript"]
-
-# Граничные и специальные строки
-EMPTY_OR_WHITESPACE_QUERIES = ["", "   "]
+# payload для модуля security
+XSS_PAYLOAD = "<script>alert(1)</script>"
+SQLI_PAYLOAD = "' OR 1=1--"
 LONG_QUERY_WITH_EMOJI = "a" * 2000 + "🔥🚀"
 
-# Проверки безопасности (SQLi, XSS)
-SECURITY_PAYLOADS = [
-    "' OR 1=1 --",
-    "'; DROP TABLE users; --",
-    "<script>alert('xss')</script>",
-    "../../../etc/passwd",
-]
+# локализации
+LOCALE_EN = "EN"
+LOCALE_RU = "RU"
+LOCALE_INVALID = "INVALID"
 
-# Локализации
-LOCALES = ["RU", "EN"]
-INVALID_LOCALE = "XX"
