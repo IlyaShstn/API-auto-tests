@@ -1,1 +1,0 @@
-curl -X DELETE https://api.hh.ru/metro/1 -H 'connection: keep-alive' -H 'accept: application/json' -H 'user-agent: HH-Auto-Tests/1.0' -H 'cookie: __ddg8_=Z83j2Om7uzGeoEAv; __ddg10_=1797947915; __ddg9_=52.155.46.251; __ddg1_=cmIuGKVqVCvZLZ4IGAbG'
