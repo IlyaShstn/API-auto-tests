@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.hh.ru/employers?text=%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81&per_page=10",
+    "headers": {
+      "host": "api.hh.ru",
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "user-agent": "HH-Auto-Tests/1.0",
+      "cookie": "__ddg8_=0J4Mcd2ey9poqE9y; __ddg10_=1797951613; __ddg9_=3.42.157.130; __ddg1_=7rtKDmLen42K0JqXj4Gs"
+    }
+  },
+  "response": {
+    "status_code": 403,
+    "elapsed_ms": 216.35,
+    "body": {
+      "errors": [
+        {
+          "type": "forbidden"
+        }
+      ],
+      "request_id": "179795161377694d143d281a778fb006"
+    }
+  }
+}

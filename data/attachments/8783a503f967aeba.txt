@@ -1,0 +1,1 @@
+curl -X GET https://api.hh.ru/metro/999999 -H 'connection: keep-alive' -H 'accept: application/json' -H 'user-agent: HH-Auto-Tests/1.0' -H 'cookie: __ddg8_=ZovO8BTXofDyEPL4; __ddg10_=1797951613; __ddg9_=3.42.157.130; __ddg1_=7rtKDmLen42K0JqXj4Gs'

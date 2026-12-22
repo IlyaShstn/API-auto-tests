@@ -1,0 +1,141 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.hh.ru/suggests/positions?text=%D0%A2%D0%B5%D1%81%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D1%89%D0%B8%D0%BA",
+    "headers": {
+      "host": "api.hh.ru",
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "user-agent": "HH-Auto-Tests/1.0",
+      "cookie": "__ddg8_=dYr4QpIOoJ3piqRb; __ddg10_=1797951614; __ddg9_=3.42.157.130; __ddg1_=7rtKDmLen42K0JqXj4Gs"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "elapsed_ms": 209.37,
+    "body": {
+      "items": [
+        {
+          "id": "5214",
+          "text": "Тестировщик ПО",
+          "specializations": [
+            {
+              "id": "1.117",
+              "name": "Тестирование",
+              "profarea_id": "1",
+              "profarea_name": "Информационные технологии, интернет, телеком"
+            }
+          ],
+          "professional_roles": [
+            {
+              "id": "124",
+              "name": "Тестировщик",
+              "accept_incomplete_resumes": false
+            }
+          ]
+        },
+        {
+          "id": "5212",
+          "text": "Тестировщик",
+          "specializations": [
+            {
+              "id": "1.117",
+              "name": "Тестирование",
+              "profarea_id": "1",
+              "profarea_name": "Информационные технологии, интернет, телеком"
+            },
+            {
+              "id": "1.296",
+              "name": "Технический писатель",
+              "profarea_id": "1",
+              "profarea_name": "Информационные технологии, интернет, телеком"
+            }
+          ],
+          "professional_roles": [
+            {
+              "id": "124",
+              "name": "Тестировщик",
+              "accept_incomplete_resumes": false
+            }
+          ]
+        },
+        {
+          "id": "1772",
+          "text": "Инженер-тестировщик",
+          "specializations": [
+            {
+              "id": "1.82",
+              "name": "Инженер",
+              "profarea_id": "1",
+              "profarea_name": "Информационные технологии, интернет, телеком"
+            },
+            {
+              "id": "1.117",
+              "name": "Тестирование",
+              "profarea_id": "1",
+              "profarea_name": "Информационные технологии, интернет, телеком"
+            },
+            {
+              "id": "1.172",
+              "name": "Начальный уровень, Мало опыта",
+              "profarea_id": "1",
+              "profarea_name": "Информационные технологии, интернет, телеком"
+            }
+          ],
+          "professional_roles": [
+            {
+              "id": "124",
+              "name": "Тестировщик",
+              "accept_incomplete_resumes": false
+            }
+          ]
+        },
+        {
+          "id": "5215",
+          "text": "Тестировщик программного обеспечения",
+          "specializations": [
+            {
+              "id": "1.117",
+              "name": "Тестирование",
+              "profarea_id": "1",
+              "profarea_name": "Информационные технологии, интернет, телеком"
+            }
+          ],
+          "professional_roles": [
+            {
+              "id": "124",
+              "name": "Тестировщик",
+              "accept_incomplete_resumes": false
+            }
+          ]
+        },
+        {
+          "id": "5213",
+          "text": "Тестировщик игр",
+          "specializations": [
+            {
+              "id": "1.117",
+              "name": "Тестирование",
+              "profarea_id": "1",
+              "profarea_name": "Информационные технологии, интернет, телеком"
+            },
+            {
+              "id": "1.475",
+              "name": "Игровое ПО",
+              "profarea_id": "1",
+              "profarea_name": "Информационные технологии, интернет, телеком"
+            }
+          ],
+          "professional_roles": [
+            {
+              "id": "124",
+              "name": "Тестировщик",
+              "accept_incomplete_resumes": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

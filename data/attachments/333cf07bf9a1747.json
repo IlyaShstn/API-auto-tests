@@ -1,0 +1,35 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.hh.ru/dictionaries?locale=INVALID",
+    "headers": {
+      "host": "api.hh.ru",
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "user-agent": "HH-Auto-Tests/1.0",
+      "cookie": "__ddg8_=fpDGt2MOZa35wMTa; __ddg10_=1797951611; __ddg9_=3.42.157.130; __ddg1_=7rtKDmLen42K0JqXj4Gs"
+    }
+  },
+  "response": {
+    "status_code": 400,
+    "elapsed_ms": 212.13,
+    "body": {
+      "description": "Invalid locale argument",
+      "bad_argument": "locale",
+      "bad_arguments": [
+        {
+          "name": "locale",
+          "description": "Invalid locale argument"
+        }
+      ],
+      "errors": [
+        {
+          "value": "locale",
+          "type": "bad_argument"
+        }
+      ],
+      "request_id": "1797951612032c2b3d5fdd9c55022007"
+    }
+  }
+}
