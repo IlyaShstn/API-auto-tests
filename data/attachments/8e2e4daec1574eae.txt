@@ -1,1 +1,0 @@
-curl -X GET 'https://api.hh.ru/vacancies?per_page=1' -H 'connection: keep-alive' -H 'accept: application/json' -H 'user-agent: HH-Auto-Tests/1.0' -H 'cookie: __ddg8_=Geq6tCXbhaIloiE3; __ddg10_=1797951976; __ddg9_=3.42.157.91; __ddg1_=suSbao00omLahp4YzvQ7'

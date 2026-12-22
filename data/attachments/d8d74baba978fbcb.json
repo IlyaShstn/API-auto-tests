@@ -1,0 +1,30 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.hh.ru/suggests/skill_set?text=QA",
+    "headers": {
+      "host": "api.hh.ru",
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "user-agent": "HH-Auto-Tests/1.0",
+      "cookie": "__ddg8_=XVMYghRk0AFHINL7; __ddg10_=1797964035; __ddg9_=52.165.86.209; __ddg1_=hW28Gkf2X8WfVWVrTFDP"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "elapsed_ms": 158.36,
+    "body": {
+      "items": [
+        {
+          "id": "17322",
+          "text": "QA"
+        },
+        {
+          "id": "10455208",
+          "text": "Qase.io"
+        }
+      ]
+    }
+  }
+}

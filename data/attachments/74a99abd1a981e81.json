@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "HEAD",
+    "url": "https://api.hh.ru/dictionaries",
+    "headers": {
+      "host": "api.hh.ru",
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "user-agent": "HH-Auto-Tests/1.0",
+      "cookie": "__ddg8_=ny5miv2XUrY9EzbI; __ddg10_=1797964033; __ddg9_=52.165.86.209; __ddg1_=hW28Gkf2X8WfVWVrTFDP"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "elapsed_ms": 150.55,
+    "body": ""
+  }
+}
