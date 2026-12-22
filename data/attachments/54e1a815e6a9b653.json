@@ -1,0 +1,27 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://api.hh.ru/dictionaries",
+    "headers": {
+      "host": "api.hh.ru",
+      "content-length": "0",
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "user-agent": "HH-Auto-Tests/1.0",
+      "cookie": "__ddg8_=9x3vLpBbKdrQQeMH; __ddg10_=1797947915; __ddg9_=52.155.46.251; __ddg1_=cmIuGKVqVCvZLZ4IGAbG"
+    }
+  },
+  "response": {
+    "status_code": 405,
+    "elapsed_ms": 244.37,
+    "body": {
+      "errors": [
+        {
+          "type": "method_not_allowed"
+        }
+      ],
+      "request_id": "179794791592587d842910646fbbc002"
+    }
+  }
+}

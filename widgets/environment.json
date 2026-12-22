@@ -1,1 +1,1 @@
-[]
+[{"values":["https://api.hh.ru"],"name":"BASE_URL"},{"values":["3.12"],"name":"Python"},{"values":["httpx"],"name":"HTTP_Client"},{"values":["Pydantic v2"],"name":"Validation"},{"values":["Ubuntu (GitHub Actions)"],"name":"Runner"}]
