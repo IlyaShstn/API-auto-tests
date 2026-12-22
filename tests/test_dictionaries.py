@@ -3,11 +3,13 @@ import pytest
 from clients.hh_client import HHClient
 from models.dictionaries import (
     Area,
+    CurrencyItem,
     DictionaryItem,
     IndustryItem,
     MetroResponse,
     ProfessionalRolesResponse,
 )
+
 
 
 @pytest.mark.dictionaries
@@ -18,16 +20,22 @@ def test_tc_dict_01_get_dictionaries(hh_client: HHClient) -> None:
     assert "application/json" in response.headers.get("content-type", "")
 
     data = response.json()
-    for key in ("currency", "experience", "schedule", "employment"):
-        assert key in data
-        items = data[key]
-        assert len(items) > 0
+
+    # currency использует code вместо id
+    assert "currency" in data and len(data["currency"]) > 0
+    codes = set()
+    for item in data["currency"]:
+        parsed = CurrencyItem.model_validate(item)
+        assert parsed.code not in codes
+        codes.add(parsed.code)
+
+    for key in ("experience", "schedule", "employment"):
+        assert key in data and len(data[key]) > 0
         ids = set()
-        for item in items:
+        for item in data[key]:
             parsed = DictionaryItem.model_validate(item)
             assert parsed.id not in ids
             ids.add(parsed.id)
-
 
 @pytest.mark.dictionaries
 def test_tc_dict_02_get_areas(hh_client: HHClient) -> None:
