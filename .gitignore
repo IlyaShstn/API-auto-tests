@@ -5,3 +5,5 @@ __pycache__/
 reports/
 .idea
 .DS_Store
+**/.DS_Store
+
