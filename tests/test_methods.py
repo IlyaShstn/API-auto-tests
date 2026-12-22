@@ -3,6 +3,14 @@ import pytest
 from clients.hh_client import HHClient
 from models.errors import ErrorResponse
 
+import allure
+
+pytestmark = [
+    allure.epic("HH Public API"),
+    allure.feature("HTTP Methods"),
+    allure.parent_suite("HH API Tests"),
+    allure.suite("HTTP Methods"),
+]
 
 @pytest.mark.methods
 def test_tc_mth_01_post_dictionaries_not_allowed(hh_client: HHClient) -> None:

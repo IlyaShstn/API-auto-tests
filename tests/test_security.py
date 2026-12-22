@@ -4,6 +4,14 @@ from clients.hh_client import HHClient
 from data.test_data import LONG_QUERY_WITH_EMOJI, SQLI_PAYLOAD, XSS_PAYLOAD
 from models.suggests import SuggestResponse
 
+import allure
+
+pytestmark = [
+    allure.epic("HH Public API"),
+    allure.feature("Security & Boundary"),
+    allure.parent_suite("HH API Tests"),
+    allure.suite("Security & Boundary"),
+]
 
 @pytest.mark.security
 def test_tc_sec_01_xss_in_suggests(hh_client: HHClient) -> None:

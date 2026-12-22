@@ -48,6 +48,14 @@ def test_tc_neg_04_vacancies_forbidden(hh_client: HHClient) -> None:
     error = ErrorResponse.model_validate(response.json())
     assert error.errors[0].type == "forbidden"
 
+import allure
+
+pytestmark = [
+    allure.epic("HH Public API"),
+    allure.feature("Negative Cases"),
+    allure.parent_suite("HH API Tests"),
+    allure.suite("Negative Cases"),
+]
 
 @pytest.mark.negative
 def test_tc_neg_05_employers_forbidden(hh_client: HHClient) -> None:

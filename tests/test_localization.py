@@ -4,6 +4,15 @@ from clients.hh_client import HHClient
 from data.test_data import LOCALE_EN, LOCALE_INVALID, LOCALE_RU
 from models.errors import ErrorResponse
 
+import allure
+
+pytestmark = [
+    allure.epic("HH Public API"),
+    allure.feature("Localization"),
+    allure.parent_suite("HH API Tests"),
+    allure.suite("Localization"),
+]
+
 
 @pytest.mark.localization
 def test_tc_loc_01_dictionaries_locale_en(hh_client: HHClient) -> None:

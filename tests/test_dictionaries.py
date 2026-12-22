@@ -10,7 +10,14 @@ from models.dictionaries import (
     ProfessionalRolesResponse,
 )
 
+import allure
 
+pytestmark = [
+    allure.epic("HH Public API"),
+    allure.feature("Dictionaries"),
+    allure.parent_suite("HH API Tests"),
+    allure.suite("Dictionaries"),
+]
 
 @pytest.mark.dictionaries
 def test_tc_dict_01_get_dictionaries(hh_client: HHClient) -> None:

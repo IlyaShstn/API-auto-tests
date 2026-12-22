@@ -55,6 +55,47 @@ jobs:
           ref: gh-pages
           path: gh-pages
 
+      - name: Generate Allure metadata
+        if: always()
+        run: |
+          mkdir -p allure-results
+
+          cat <<EOF > allure-results/environment.properties
+          BASE_URL=https://api.hh.ru
+          Python=3.12
+          HTTP_Client=httpx
+          Validation=Pydantic v2
+          Runner=Ubuntu (GitHub Actions)
+          EOF
+
+          cat <<EOF > allure-results/executor.json
+          {
+            "name": "GitHub Actions",
+            "type": "github",
+            "url": "${{ github.server_url }}/${{ github.repository }}/actions",
+            "buildOrder": ${{ github.run_number }},
+            "buildName": "Run #${{ github.run_number }}",
+            "buildUrl": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          }
+          EOF
+
+          cat <<EOF > allure-results/categories.json
+          [
+            {
+              "name": "Contract / Schema Mismatch (Pydantic)",
+              "messageRegex": ".*ValidationError.*"
+            },
+            {
+              "name": "HTTP Status Mismatch",
+              "messageRegex": ".*AssertionError.*"
+            },
+            {
+              "name": "API / Network Timeout",
+              "messageRegex": ".*(TimeoutException|ConnectError|5\\\\d\\\\d).*"
+            }
+          ]
+          EOF
+
       - name: Install Allure CLI and generate report
         if: always()
         run: |

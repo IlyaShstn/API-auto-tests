@@ -3,6 +3,14 @@ import pytest
 from clients.hh_client import HHClient
 from models.suggests import SuggestResponse
 
+import allure
+
+pytestmark = [
+    allure.epic("HH Public API"),
+    allure.feature("Suggests"),
+    allure.parent_suite("HH API Tests"),
+    allure.suite("Suggests"),
+]
 
 @pytest.mark.suggests
 def test_tc_sug_01_skill_set_latin(hh_client: HHClient) -> None:
