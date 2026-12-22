@@ -1,0 +1,34 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.hh.ru/suggests/skill_set?text=Python",
+    "headers": {
+      "host": "api.hh.ru",
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "user-agent": "HH-Auto-Tests/1.0",
+      "cookie": "__ddg8_=UYWsHy6E3QdFKWJF; __ddg10_=1797951977; __ddg9_=3.42.157.91; __ddg1_=suSbao00omLahp4YzvQ7"
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "elapsed_ms": 202.57,
+    "body": {
+      "items": [
+        {
+          "id": "665",
+          "text": "Iron Python"
+        },
+        {
+          "id": "1051",
+          "text": "Pl/Python"
+        },
+        {
+          "id": "1114",
+          "text": "Python"
+        }
+      ]
+    }
+  }
+}
