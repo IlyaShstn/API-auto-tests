@@ -1,13 +1,14 @@
-# HH API Auto Tests
+# API Auto Tests (hh.ru)
 
 ![API Tests](https://github.com/IlyaShstn/API-auto-tests/actions/workflows/ci.yml/badge.svg)
 [![Allure Report](https://img.shields.io/badge/Allure-Report-yellow)](https://ilyashstn.github.io/API-auto-tests/)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-blue)
-![pytest](https://img.shields.io/badge/pytest-8.3%2B-green) 
+![pytest](https://img.shields.io/badge/pytest-9%2B-green)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
 
-Автоматизированные API-тесты для публичного API [`api.hh.ru`](https://api.hh.ru) на базе **Python**, **pytest**, **httpx** и **Pydantic**.
+Автоматизированные API-тесты для публичного API [`api.hh.ru`](https://api.hh.ru) на базе **Python**, **pytest**, **httpx**, **Pydantic v2** и **Docker**.
 
-Проект покрывает 25 тест-кейсов из Postman-коллекции и интегрирован с **GitHub Actions** — прогон тестов выполняется автоматически при каждом `push`/`pull_request` в `main`, вручную (`workflow_dispatch`) и по расписанию (каждый понедельник в 09:00 UTC). Живой отчёт с историей прогонов публикуется на **GitHub Pages**.
+Проект покрывает 25 тест-кейсов из Postman-коллекции и интегрирован с **GitHub Actions** — тесты собираются и прогоняются в Docker-контейнере при каждом `push`/`pull_request` в `main`, вручную (`workflow_dispatch`) и по расписанию (каждый понедельник в 09:00 UTC). Живой отчёт с историей прогонов публикуется на **GitHub Pages**, а сырые `allure-results` сохраняются артефактом на 14 дней.
 
 ---
 
@@ -15,8 +16,8 @@
 
 Автоматизация проверок публичного API `api.hh.ru` решает практические задачи на уровне продукта и разработки:
 
-* **Раннее обнаружение поломок контрактов (Contract Testing):** благодаря строгой валидации схем через `Pydantic` любые незапланированные изменения полей, типов данных или форматов ответа отловятся автоматически до того, как это сломает клиентские приложения (веб/мобилку) или интеграции партнёров.
-* **Снижение стоимости регресса:** все 25 ключевых проверок (справочники, подсказки, локализация, негативные сценарии, защита методов и базовый security) выполняются за секунды вместо ручного прокликивания в Postman.
+* **Раннее обнаружение поломок контрактов (Contract Testing):** благодаря строгой валидации схем через `Pydantic v2` любые незапланированные изменения полей, типов данных или форматов ответа отлавливаются автоматически до того, как это сломает клиентские приложения или интеграции партнёров.
+* **Снижение стоимости регресса:** все 25 ключевых проверок (справочники, подсказки, локализация, негативные сценарии, защита методов и базовый security) выполняются за **~4 секунды** в контейнере вместо ручного прокликивания в Postman.
 * **Прозрачность качества для всей команды:** живой Allure-отчёт на GitHub Pages с историей прогонов позволяет продакт-менеджеру, тимлиду и разработчикам в любой момент открыть ссылку и увидеть реальное состояние API, статистику падений и тренды без необходимости разворачивать проект локально.
 * **Мониторинг стабильности по расписанию:** еженедельный автоматический прогон (каждый понедельник в 09:00 UTC) работает как лёгкий health-check внешнего API и помогает вовремя замечать деградации или изменения правил доступа (например, `403`/`404`).
 
@@ -26,11 +27,12 @@
 
 * **Python 3.12+**
 * **pytest** — запуск тестов, фикстуры и маркировка
-* **httpx** — HTTP-клиент (`follow_redirects=False`)
+* **httpx** — HTTP-клиент (`follow_redirects=False`, event hooks для логирования в Allure)
 * **Pydantic v2** — строгая валидация JSON-схем ответов
 * **Allure** — генерация отчётов и история прогонов
+* **Docker & Docker Compose** — воспроизводимый запуск в лёгком `python:3.12-slim` образе
 * **python-dotenv** — конфигурация через переменные окружения
-* **GitHub Actions & GitHub Pages** — CI/CD и публикация отчётов
+* **GitHub Actions & GitHub Pages** — CI/CD с кэшем сборки Docker и публикацией отчётов
 
 ---
 
@@ -50,14 +52,17 @@
 ## Структура проекта
 
 ```text
-HH-auto-tests/
-├── .github/workflows/ci.yml   # GitHub Actions CI/CD + деплой Allure на Pages
+API-auto-tests/
+├── .github/workflows/ci.yml   # GitHub Actions CI/CD (Docker + деплой Allure на Pages)
 ├── clients/
 │   └── hh_client.py           # Обёртка над httpx.Client для api.hh.ru
 ├── data/                      # Тестовые данные и ожидаемые значения
-├── models/                    # Pydantic-модели для валидации ответов
+├── models/                    # Pydantic v2 модели для валидации ответов
 ├── tests/                     # 25 автотестов, разбитых по 6 группам
 ├── config.py                  # Настройки (BASE_URL, TIMEOUT, USER_AGENT)
+├── Dockerfile                 # Лёгкий образ python:3.12-slim (non-root user)
+├── docker-compose.yml         # Запуск тестов и сохранение allure-results одной командой
+├── .dockerignore              # Исключения для контекста сборки Docker
 ├── pytest.ini                 # Конфигурация pytest и список маркеров
 └── requirements.txt           # Зависимости проекта
 ```
@@ -67,36 +72,43 @@ HH-auto-tests/
 ## Как пользоваться проектом
 
 ### 1. Просмотр актуального отчёта (без установки)
-Просто откройте [Allure Report на GitHub Pages](https://ilyashstn.github.io/HH-auto-tests/).  
+Просто откройте [Allure Report на GitHub Pages](https://ilyashstn.github.io/API-auto-tests/).  
 Отчёт обновляется автоматически после каждого `push`/`pull_request` в `main`, по расписанию (раз в неделю) или после ручного запуска:
 * Вкладка **Actions** на GitHub → workflow **API Tests & Allure Report** → кнопка **Run workflow**.
 
-### 2. Локальный запуск тестов
-1. Клонируйте репозиторий и перейдите в папку проекта:
+### 2. Запуск в Docker (одной командой)
+```bash
+git clone https://github.com/IlyaShstn/API-auto-tests.git
+cd API-auto-tests
+docker compose up --build --abort-on-container-exit
+```
+После завершения результаты сохранятся в `./allure-results`. Открыть отчёт локально:
+```bash
+allure serve allure-results
+```
+Запуск отдельной группы тестов по маркеру в контейнере:
+```bash
+docker compose run --rm api-tests pytest -m negative --alluredir=/app/allure-results
+```
+
+### 3. Локальный запуск (без Docker)
+1. Создайте и активируйте виртуальное окружение:
    ```bash
-   git clone https://github.com/IlyaShstn/HH-auto-tests.git
-   cd HH-auto-tests
-   ```
-2. Создайте и активируйте виртуальное окружение:
-   ```bash
-   python -m venv .venv
+   python3.12 -m venv .venv
    source .venv/bin/activate  # macOS / Linux
    # .venv\Scripts\activate   # Windows
    ```
-3. Установите зависимости:
+2. Установите зависимости:
    ```bash
    pip install -r requirements.txt
    ```
-4. Запустите все тесты:
+3. Запустите все тесты (или конкретную группу по маркеру):
    ```bash
    pytest -v
-   ```
-5. Запуск конкретной группы по маркеру (например, только негативные тесты или подсказки):
-   ```bash
    pytest -m negative -v
    pytest -m suggests -v
    ```
-6. Генерация и просмотр Allure-отчёта локально:
+4. Генерация и просмотр Allure-отчёта локально:
    ```bash
    pytest --alluredir=allure-results
    allure serve allure-results
@@ -111,12 +123,12 @@ HH-auto-tests/
 **Сценарий разбора падения:**
 1. В **Allure Report** (или в логах GitHub Actions) откройте упавший тест — например, `test_tc_neg_03_metro_not_found`.
 2. Посмотрите детали ошибки: ожидаемый/фактический статус-код, URL, тело ответа или конкретное поле, не прошедшее валидацию `Pydantic`.
-3. Импортируйте Postman-коллекцию проекта (если она лежит в репозитории — файл `*.postman_collection.json`) в Postman.
+3. Импортируйте Postman-коллекцию проекта (файл `*.postman_collection.json`) в Postman.
 4. Найдите одноимённый запрос по ID тест-кейса (например, `TC-NEG-03`) и выполните его вручную (**Send**).
-5. Удобно отредактировать заголовки (`User-Agent`, `Accept-Language`), query-параметры или сравнить «сырой» JSON-ответ, чтобы быстро определить, является ли падение:
-   * временным сбоем / rate-limit со стороны `api.hh.ru`,
-   * реальным багом / изменением контракта API,
-   * устаревшей тестовой моделью или ожиданием в самих тестах.
+5. Отредактируйте заголовки (`User-Agent`, `Accept-Language`), query-параметры или сравните «сырой» JSON-ответ, чтобы быстро определить причину:
+   * временный сбой / rate-limit со стороны `api.hh.ru`,
+   * реальный баг / изменение контракта API,
+   * устаревшая тестовая модель или ожидание в самих тестах.
 
 ---
 
@@ -125,9 +137,9 @@ HH-auto-tests/
 * **Разделение слоёв (API Client Pattern):** HTTP-запросы инкапсулированы в `clients/hh_client.py` (обёртка над `httpx.Client`), тестовые данные вынесены в `data/`, схемы валидации — в `models/`, а сами проверки — в `tests/`.
 * **Контроль редиректов (`follow_redirects=False`):** HTTP-клиент явно не следует за редиректами, чтобы тесты ловили точные коды ответа сервера (например, `3xx` или `403`/`405`) вместо скрытых переходов.
 * **Строгая валидация контрактов через Pydantic v2:** каждый позитивный ответ проверяется не только по HTTP-коду, но и по структуре, обязательности и типам полей.
-* **Безопасная конфигурация:** базовый URL, таймаут и `User-Agent` вынесены в `config.py` с поддержкой переменных окружения через `python-dotenv` и безопасными значениями по умолчанию для CI.
-* **Неблокирующий CI для отчётности:** шаг `pytest` в `.github/workflows/ci.yml` настроен с `continue-on-error: true`, чтобы даже при падении отдельных тестов Allure-отчёт всегда собирался и публиковался на GitHub Pages с сохранением истории прошлых прогонов.
-* **Лёгкий CI без лишних Docker-сборок:** генерация Allure-отчёта выполняется напрямую через `allure-commandline` (npm) и `actions/setup-java@v4`, что исключает нестабильные сборки сторонних Docker-экшенов.
+* **Паритет local ↔ CI через Docker:** тесты локально и в GitHub Actions выполняются в одном и том же `python:3.12-slim` образе под непривилегированным пользователем `appuser`.
+* **Безопасная конфигурация:** базовый URL, таймаут и `User-Agent` вынесены в `config.py` с поддержкой переменных окружения через `python-dotenv` и безопасными значениями по умолчанию.
+* **Неблокирующий CI и артефакты:** шаг запуска в `.github/workflows/ci.yml` настроен с `continue-on-error: true`, чтобы даже при падении отдельных тестов Allure-отчёт всегда собирался и публиковался на GitHub Pages с сохранением истории прошлых прогонов, а сырые `allure-results` загружались в артефакты GitHub Actions на 14 дней.
 
 ---
 
