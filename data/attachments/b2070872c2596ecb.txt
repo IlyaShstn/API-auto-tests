@@ -1,1 +1,0 @@
-curl -X GET 'https://api.hh.ru/suggests/companies?text=%D0%AF%D0%BD%D0%B4%D0%B5%D0%BA%D1%81' -H 'connection: keep-alive' -H 'accept: application/json' -H 'user-agent: HH-Auto-Tests/1.0' -H 'cookie: __ddg8_=WpEmllmBsK5fa7Fq; __ddg10_=1798487052; __ddg9_=52.154.140.87; __ddg1_=dkqgSg4roAJQxOSCxiNB'
