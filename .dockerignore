@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+venv
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+allure-results/
+allure-report/
+.env
+.idea/
+.vscode/
+*.log

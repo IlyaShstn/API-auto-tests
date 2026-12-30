@@ -20,25 +20,44 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-   
-      - name: Set up Python
-        uses: actions/setup-python@v5
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v6
         with:
-          python-version: '3.12'
+          context: .
+          file: Dockerfile
+          load: true
+          tags: hh-api-tests:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
-      - name: Run pytest
+      - name: Run pytest in Docker
         continue-on-error: true
         env:
           BASE_URL: https://api.hh.ru
           TIMEOUT: "10.0"
           USER_AGENT: HH-Auto-Tests/1.0
         run: |
-          pytest --alluredir=allure-results
+          mkdir -p allure-results
+          chmod 777 allure-results
+          docker run --rm \
+            -e BASE_URL \
+            -e TIMEOUT \
+            -e USER_AGENT \
+            -v "${{ github.workspace }}/allure-results:/app/allure-results" \
+            hh-api-tests:ci \
+            pytest -v --alluredir=/app/allure-results --clean-alluredir
+
+      - name: Upload allure-results artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: allure-results
+          retention-days: 14
 
       - name: Set up Java (for Allure)
         uses: actions/setup-java@v4
@@ -63,6 +82,7 @@ jobs:
           cat <<EOF > allure-results/environment.properties
           BASE_URL=https://api.hh.ru
           Python=3.12
+          Runtime=Docker
           HTTP_Client=httpx
           Validation=Pydantic v2
           Runner=Ubuntu (GitHub Actions)
