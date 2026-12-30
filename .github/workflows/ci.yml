@@ -35,7 +35,6 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Run pytest in Docker
-        continue-on-error: true
         env:
           BASE_URL: https://api.hh.ru
           TIMEOUT: "10.0"
@@ -116,10 +115,17 @@ jobs:
           ]
           EOF
 
+      - name: Cache Allure CLI (npm)
+        uses: actions/cache@v4
+        if: always()
+        with:
+          path: ~/.npm
+          key: ${{ runner.os }}-allure-cli
+
       - name: Install Allure CLI and generate report
         if: always()
         run: |
-          npm install -g allure-commandline
+          npm install -g allure-commandline --prefer-offline
           mkdir -p allure-results
           if [ -d "gh-pages/history" ]; then
             cp -r gh-pages/history allure-results/history
