@@ -1,0 +1,1 @@
+curl -X GET 'https://api.hh.ru/suggests/skill_set?text=' -H 'connection: keep-alive' -H 'accept: application/json' -H 'user-agent: HH-Auto-Tests/1.0' -H 'cookie: __ddg8_=7SuaXT2xNLMxZ0iR; __ddg10_=1798714222; __ddg9_=168.61.6.71; __ddg1_=Vf8sFqBcfMcfGNFBNE0h'

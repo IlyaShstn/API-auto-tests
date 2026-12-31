@@ -1,0 +1,35 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://api.hh.ru/suggests/skill_set",
+    "headers": {
+      "host": "api.hh.ru",
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "user-agent": "HH-Auto-Tests/1.0",
+      "cookie": "__ddg8_=P2qhmkIILZlp1tVT; __ddg10_=1798714222; __ddg9_=168.61.6.71; __ddg1_=Vf8sFqBcfMcfGNFBNE0h"
+    }
+  },
+  "response": {
+    "status_code": 400,
+    "elapsed_ms": 192.08,
+    "body": {
+      "description": "bad argument",
+      "bad_argument": "text",
+      "bad_arguments": [
+        {
+          "name": "text",
+          "description": "bad argument"
+        }
+      ],
+      "errors": [
+        {
+          "value": "text",
+          "type": "bad_argument"
+        }
+      ],
+      "request_id": "179871422267327b2be237b2db885002"
+    }
+  }
+}

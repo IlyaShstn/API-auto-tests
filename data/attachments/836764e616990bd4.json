@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "DELETE",
+    "url": "https://api.hh.ru/metro/1",
+    "headers": {
+      "host": "api.hh.ru",
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "accept": "application/json",
+      "user-agent": "HH-Auto-Tests/1.0",
+      "cookie": "__ddg8_=j0vTjKQ9raluBBxc; __ddg10_=1798714221; __ddg9_=168.61.6.71; __ddg1_=Vf8sFqBcfMcfGNFBNE0h"
+    }
+  },
+  "response": {
+    "status_code": 405,
+    "elapsed_ms": 209.62,
+    "body": {
+      "errors": [
+        {
+          "type": "method_not_allowed"
+        }
+      ],
+      "request_id": "1798714222073c4fde6cf3128c8b0002"
+    }
+  }
+}

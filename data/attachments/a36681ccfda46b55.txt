@@ -1,0 +1,1 @@
+curl -X GET https://api.hh.ru/industries -H 'connection: keep-alive' -H 'accept: application/json' -H 'user-agent: HH-Auto-Tests/1.0' -H 'cookie: __ddg8_=6bAwqZN2O8MeW1T3; __ddg10_=1798714219; __ddg9_=168.61.6.71; __ddg1_=Vf8sFqBcfMcfGNFBNE0h'
